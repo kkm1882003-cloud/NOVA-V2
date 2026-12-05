@@ -4,8 +4,9 @@
   import { gestureStore } from '$lib/features/gesture/stores/gestureStore.svelte';
   import type { GestureClickConfig } from '$lib/features/gesture/config/gestureConfig';
   import Icon from '$lib/components/Icon.svelte';
+  import VoiceTest from '$lib/features/voice/components/VoiceTest.svelte';
 
-  type SettingsView = 'main' | 'keys' | 'gemini-api' | 'gesture';
+  type SettingsView = 'main' | 'keys' | 'gemini-api' | 'gesture' | 'voice';
 
   let currentView: SettingsView = $state('main');
   let apiKey = $state('');
@@ -104,7 +105,7 @@
   function goBack() {
     if (currentView === 'gemini-api') {
       currentView = 'keys';
-    } else if (currentView === 'keys' || currentView === 'gesture') {
+    } else if (currentView === 'keys' || currentView === 'gesture' || currentView === 'voice') {
       currentView = 'main';
     }
   }
@@ -130,6 +131,10 @@
       </button>
       <button class="menu-item gesture-hoverable" onclick={() => navigateTo('gesture')}>
         <span>Gesture Control</span>
+        <Icon name="chevron-right" />
+      </button>
+      <button class="menu-item gesture-hoverable" onclick={() => navigateTo('voice')}>
+        <span>Voice test</span>
         <Icon name="chevron-right" />
       </button>
     </div>
@@ -179,6 +184,10 @@
           {connectionStatus}
         </p>
       {/if}
+    </div>
+  {:else if currentView === 'voice'}
+    <div class="voice-view">
+      <VoiceTest />
     </div>
   {:else if currentView === 'gesture'}
     <div class="setting-section">
@@ -322,6 +331,10 @@
     height: 100%;
     user-select: none;
     -webkit-user-select: none;
+  }
+
+  .voice-view {
+    margin-top: 40px;
   }
 
   .back-button {

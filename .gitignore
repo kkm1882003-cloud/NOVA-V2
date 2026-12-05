@@ -37,3 +37,4 @@ models/
 *.tmp
 playwright-report/
 test-results/
+src-tauri/resources/models/

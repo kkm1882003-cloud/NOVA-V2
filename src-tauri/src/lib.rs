@@ -1,5 +1,8 @@
 use keyring::Entry;
 
+mod voice_stt;
+mod voice_tts;
+
 #[cfg(all(
     feature = "gesture-web-tab-spike",
     any(target_os = "windows", target_os = "macos", target_os = "linux")
@@ -45,6 +48,8 @@ pub fn run() {
                     .build(),
             )?;
         }
+        voice_stt::init(app)?;
+        voice_tts::init(app)?;
         Ok(())
     });
 
@@ -58,7 +63,9 @@ pub fn run() {
         delete_api_key,
         gesture_web_tab::open_gesture_web_tab,
         gesture_web_tab::send_gesture_web_tab_input,
-        gesture_web_tab::close_gesture_web_tab
+        gesture_web_tab::close_gesture_web_tab,
+        voice_stt::stt_transcribe,
+        voice_tts::tts_synthesize
     ]);
 
     #[cfg(not(all(
@@ -68,7 +75,9 @@ pub fn run() {
     let builder = builder.invoke_handler(tauri::generate_handler![
         save_api_key,
         get_api_key,
-        delete_api_key
+        delete_api_key,
+        voice_stt::stt_transcribe,
+        voice_tts::tts_synthesize
     ]);
 
     builder
